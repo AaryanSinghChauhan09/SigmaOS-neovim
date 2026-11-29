@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# sigmaos-neovim — SigmaOS Neovim launcher.
+#
+# Launches Neovim with the SigmaOS config dir when present
+# (~/.config/nvim or $SIGMAOS_NVIM_CONFIG), falling back to defaults.
+# All arguments are forwarded.
+set -euo pipefail
+
+usage() {
+    cat <<'USAGE'
+sigmaos-neovim — SigmaOS Neovim launcher
+
+Usage: sigmaos-neovim [nvim-args...]
+
+Sets NVIM_APPNAME to the SigmaOS config dir when available so a
+separate config can coexist with a stock ~/.config/nvim.
+Candidates: nvim, neovim
+Set SIGMAOS_NEOVIM_APPS="app1:app2" to override.
+USAGE
+}
+
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+    usage
+    exit 0
+fi
+
+IFS=':' read -ra apps <<< "${SIGMAOS_NEOVIM_APPS:-nvim:neovim}"
+nvim=""
+for app in "${apps[@]}"; do
+    if command -v "$app" >/dev/null 2>&1; then nvim="$app"; break; fi
+done
+[[ -n "$nvim" ]] || { echo "[sigmaos-neovim] neovim not installed" >&2; exit 1; }
+
+for cfg in "${SIGMAOS_NVIM_CONFIG:-}" "$HOME/.config/nvim-sigmaos" "$HOME/.config/sigmaos/nvim"; do
+    if [[ -n "$cfg" && -d "$cfg" ]]; then
+        export NVIM_APPNAME="$(basename "$cfg")"
+        break
+    fi
+done
+
+exec "$nvim" "$@"

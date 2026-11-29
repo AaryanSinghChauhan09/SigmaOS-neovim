@@ -1,0 +1,30 @@
+# ---
+# schema: .sigmaos-component JSON schema
+# ---
+
+[component]
+name = "sigmaos-neovim"
+kind = "cli_tool"
+version = "1.0.0"
+format = "source"
+id = "sigmaos-neovim"
+license = "GPL-3.0-or-later"
+description = "Neovim launcher with SigmaOS config-dir support."
+
+[component.metadata]
+category = "sigmaos"
+branch = "main"
+docs = "github-wiki"
+
+[contract]
+provides = ["neovim_launcher"]
+depends_on = []
+
+[maturity]
+status = "Stable"
+test_evidence = "bash -n clean; --help verified"
+next_milestone = "desktop integration"
+
+[capabilities]
+contract_version = "1.0.0"
+principles = ["DRY", "KISS", "SOLID"]
