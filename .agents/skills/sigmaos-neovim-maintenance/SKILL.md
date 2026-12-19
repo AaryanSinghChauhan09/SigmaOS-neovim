@@ -1,6 +1,6 @@
 ---
 name: sigmaos-neovim-maintenance
-description: Maintain SigmaOS-neovim (sigmaos): Neovim launcher with SigmaOS config-dir support.
+description: "Maintain SigmaOS-neovim (sigmaos): Neovim launcher with SigmaOS config-dir support."
 ---
 
 # SigmaOS-neovim Maintenance & Parity Skill
