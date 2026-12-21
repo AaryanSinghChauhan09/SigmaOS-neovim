@@ -7,6 +7,19 @@
 - **Tests:** `tests/` present
 - **Provides:** `neovim_launcher`
 
+## CLI
+
+```
+sigmaos-neovim — SigmaOS Neovim launcher
+
+Usage: sigmaos-neovim [nvim-args...]
+
+Sets NVIM_APPNAME to the SigmaOS config dir when available so a
+separate config can coexist with a stock ~/.config/nvim.
+Candidates: nvim, neovim
+Set SIGMAOS_NEOVIM_APPS="app1:app2" to override.
+```
+
 ## Next milestone
 
 desktop integration
