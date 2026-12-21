@@ -3,7 +3,7 @@ name = "sigmaos-neovim"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS component: SigmaOS-neovim"
+description = "Neovim launcher with SigmaOS config-dir support."
 [[bin]]
 name = "sigmaos-neovim"
 path = "src/main.rs"
