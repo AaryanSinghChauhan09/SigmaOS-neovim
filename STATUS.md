@@ -15,7 +15,7 @@
 
 ## Contract
 
-- Provides:  neovim_launcher
+- Provides:  `neovim_launcher`
 - Depends on:  
 - Interconnect hook: `tools-sigmaos.sh`
 
